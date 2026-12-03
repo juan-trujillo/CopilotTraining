@@ -1,8 +1,18 @@
 ---
 theme: default
-class: gh-copilot-brand
+addons:
+  - "@/addons/github-copilot"
+  - "@/addons/agentic-workflows-ci-cd"
+colorSchema: dark
+class: gh-copilot-brand gh-ci-cd
+defaults:
+  class: gh-copilot-brand gh-ci-cd
 highlighter: shiki
 lineNumbers: false
+fonts:
+  sans: Mona Sans
+  mono: Mona Sans Mono
+  local: Mona Sans,Mona Sans Mono
 info: Agentic Workflows in CI/CD — CopilotTraining Tech Talk
 drawings: { persist: false }
 transition: slide-left
@@ -11,7 +21,7 @@ duration: 44
 mdc: true
 section: Delegate and Coordinate
 status: active
-updated: 2026-11-20
+updated: 2026-11-24
 ---
 
 <script setup>
@@ -26,42 +36,6 @@ import ThankYouSlide from './components/structure/ThankYouSlide.vue'
 import CodeWithFeaturesSlide from './components/CodeWithFeaturesSlide.vue'
 import GitHubBrandMark from './components/GitHubBrandMark.vue'
 </script>
-
-<style>
-@import './copilot-primitives.css';
-
-.gh-slide { height: 100%; padding: 2rem 3.5rem; display: flex; flex-direction: column; color: var(--gh-text); }
-.gh-kicker { color: var(--gh-purple); font: 700 0.75rem "Mona Sans Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
-.gh-slide h1 { font-size: 2rem; line-height: 1.12; font-weight: 750; margin: .55rem 0 1.2rem; color: var(--gh-text); }
-.gh-slide p { color: var(--gh-muted); font-size: 1.02rem; line-height: 1.5; }
-.gh-lead { color: var(--gh-text) !important; font-size: 1.35rem !important; line-height: 1.4 !important; max-width: 52rem; }
-.gh-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.gh-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
-.gh-card { background: var(--gh-panel); border: 1px solid var(--gh-border); border-radius: .75rem; padding: 1rem 1.1rem; }
-.gh-card h2,.gh-card h3 { margin: 0 0 .45rem; color: var(--gh-text); font-size: 1.05rem; }
-.gh-card p { margin: 0; font-size: .92rem; }
-.gh-label { color: var(--gh-purple); font: 700 .72rem "Mona Sans Mono", monospace; text-transform: uppercase; }
-.gh-blue { color: #0969da; }
-.gh-green { color: #1a7f37; }
-.gh-purple { color: var(--gh-purple); }
-.gh-red { color: #cf222e; }
-.gh-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; margin-top: 1.5rem; }
-.gh-step { min-height: 8rem; padding: .95rem; border: 1px solid var(--gh-border); background: var(--gh-panel); border-radius: .7rem; }
-.gh-step strong { display: block; margin: .35rem 0; color: var(--gh-text); font-size: 1rem; }
-.gh-code { background: #0d1117; color: #e6edf3; border: 1px solid #30363d; border-radius: .7rem; padding: .9rem 1rem; font: .78rem/1.35 "Mona Sans Mono", Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
-.gh-code.tight { font-size: .7rem; line-height: 1.3; }
-.gh-note { border-left: 3px solid #8250df; background: var(--gh-panel); padding: .7rem .9rem; margin-top: .8rem; color: var(--gh-text); font-size: .9rem; }
-.gh-list { margin: .35rem 0 0; padding-left: 1.2rem; color: var(--gh-muted); line-height: 1.55; }
-.gh-list li { padding: .15rem 0; }
-.gh-stat { font-size: 1.5rem; font-weight: 750; color: var(--gh-text); }
-.gh-brand-mark { width: 2rem; height: 2rem; filter: brightness(0); }
-.gh-brand-lockup { display: flex; gap: .7rem; align-items: center; color: var(--gh-muted); font-size: .82rem; }
-.gh-spacer { flex: 1; }
-.gh-source { font: .7rem "Mona Sans Mono", monospace; color: var(--gh-muted); margin-top: .55rem; }
-.gh-top-gap { margin-top: .7rem; }
-.gh-stat-grid { margin-top: .5rem; }
-.gh-proposal { color: var(--gh-text) !important; }
-</style>
 
 # Agentic Workflows in CI/CD
 <!-- SLIDE: Title -->
@@ -100,8 +74,8 @@ import GitHubBrandMark from './components/GitHubBrandMark.vue'
   :sections='[
     { icon: "1", title: "Find the right task", subtitle: "Reasoning beside CI", blurb: "Separate interpretation from deterministic checks and policy", slide: 4 },
     { icon: "2", title: "Inspect the workflow", subtitle: "Markdown to Actions", blurb: "Follow a failed run through source, compilation, and evidence", slide: 7 },
-    { icon: "3", title: "Bound effects", subtitle: "Security and CI", blurb: "Keep permissions, outputs, and event behavior visible", slide: 14 },
-    { icon: "4", title: "Carry it into CD", subtitle: "Readiness to release", blurb: "Prepare evidence while protected jobs keep deployment authority", slide: 18 }
+    { icon: "3", title: "Bound effects", subtitle: "Security and CI", blurb: "Keep permissions, outputs, and event behavior visible", slide: 16 },
+    { icon: "4", title: "Carry it into CD", subtitle: "Readiness to release", blurb: "Prepare evidence while protected jobs keep deployment authority", slide: 20 }
   ]'
 />
 
@@ -114,9 +88,9 @@ import GitHubBrandMark from './components/GitHubBrandMark.vue'
   title="Find the Right Task"
   subtitle="Start with a CI/CD decision where repository context can improve the explanation."
   :cards='[
-    { icon: "1", title: "Observe", blurb: "Locate the run, SHA, and check" },
-    { icon: "2", title: "Interpret", blurb: "Explain evidence and uncertainty" },
-    { icon: "3", title: "Keep authority", blurb: "Preserve deterministic gates" }
+    { icon: "🔎", title: "Observe", blurb: "Locate the run, SHA, and check" },
+    { icon: "🧠", title: "Interpret", blurb: "Explain evidence and uncertainty" },
+    { icon: "🛡️", title: "Keep authority", blurb: "Preserve deterministic gates" }
   ]'
   :terminal='{ context: "CI → release", detail: "Reasoning can clarify the result; it does not replace the gate." }'
 />
@@ -129,8 +103,8 @@ import GitHubBrandMark from './components/GitHubBrandMark.vue'
   <div class="gh-kicker">Choose the task</div>
   <h1>Where can an agent add value?</h1>
   <div class="gh-grid gh-top-gap">
-    <div class="gh-card"><div class="gh-label">Good reasoning candidates</div><ul class="gh-list"><li>Explain unfamiliar CI failures</li><li>Correlate logs with recent changes</li><li>Summarize release evidence and gaps</li><li>Suggest the next diagnostic check</li></ul></div>
-    <div class="gh-card"><div class="gh-label">Keep as deterministic checks</div><ul class="gh-list"><li>Test pass/fail and coverage thresholds</li><li>Signature, provenance, and policy checks</li><li>Required status checks and branch rules</li><li>Environment approval and deployment job</li></ul></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-search gh-icon" aria-hidden="true"></span>Good reasoning candidates</div><ul class="gh-list"><li>Explain unfamiliar CI failures</li><li>Correlate logs with recent changes</li><li>Summarize release evidence and gaps</li><li>Suggest the next diagnostic check</li></ul></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-checkmark-outline gh-icon" aria-hidden="true"></span>Keep as deterministic checks</div><ul class="gh-list"><li>Test pass/fail and coverage thresholds</li><li>Signature, provenance, and policy checks</li><li>Required status checks and branch rules</li><li>Environment approval and deployment job</li></ul></div>
   </div>
   <p class="gh-source">Decision test: would varied context change the useful answer, or should the same input always produce the same assertion?</p>
 </div>
@@ -143,10 +117,10 @@ import GitHubBrandMark from './components/GitHubBrandMark.vue'
   <div class="gh-kicker">Reusable judgment model</div>
   <h1>Give each actor a distinct verb</h1>
   <div class="gh-flow">
-    <div class="gh-step"><span class="gh-label">Agent</span><strong>Interpret</strong><p>Explain what the evidence may mean.</p></div>
-    <div class="gh-step"><span class="gh-label">Agent</span><strong>Propose</strong><p>Request one bounded, reviewable output.</p></div>
-    <div class="gh-step"><span class="gh-label">CI / policy</span><strong>Verify</strong><p>Evaluate a reproducible condition.</p></div>
-    <div class="gh-step"><span class="gh-label">Owner / controls</span><strong>Authorize</strong><p>Approve or deny the consequential action.</p></div>
+    <div class="gh-step"><span class="gh-label"><span class="i-carbon-search gh-icon" aria-hidden="true"></span>Agent</span><strong>Interpret</strong><p>Explain what the evidence may mean.</p></div>
+    <div class="gh-step"><span class="gh-label"><span class="i-carbon-send gh-icon" aria-hidden="true"></span>Agent</span><strong>Propose</strong><p>Request one bounded, reviewable output.</p></div>
+    <div class="gh-step"><span class="gh-label"><span class="i-carbon-checkmark-outline gh-icon" aria-hidden="true"></span>CI / policy</span><strong>Verify</strong><p>Evaluate a reproducible condition.</p></div>
+    <div class="gh-step"><span class="gh-label"><span class="i-carbon-user gh-icon" aria-hidden="true"></span>Owner / controls</span><strong>Authorize</strong><p>Approve or deny the consequential action.</p></div>
   </div>
   <div class="gh-note">Name the actor, evidence, and authority in workflow source, PRs, run summaries, and operational dashboards.</div>
 </div>
@@ -160,28 +134,88 @@ import GitHubBrandMark from './components/GitHubBrandMark.vue'
   title="Analyze and Report CI Failure"
   subtitle="Build a traceable diagnosis from the exact run and commit that failed."
   :cards='[
-    { icon: "1", title: "Trigger", blurb: "Select a completed failed run" },
-    { icon: "2", title: "Read", blurb: "Inspect logs and repository context" },
-    { icon: "3", title: "Report", blurb: "Propose a next deterministic check" }
+    { icon: "⚡", title: "Trigger", blurb: "Select a completed failed run" },
+    { icon: "📖", title: "Read", blurb: "Inspect logs and repository context" },
+    { icon: "📝", title: "Report", blurb: "Propose a next deterministic check" }
   ]'
   :terminal='{ context: "Source .md + compiled .lock.yml", detail: "Review both artifacts before enabling the workflow." }'
 />
 
 ---
 
-# Markdown in, Actions workflow out
+# GitHub Agentic Workflows
 <!-- SLIDE: What GitHub Agentic Workflows Does -->
-<div class="gh-slide">
-  <div class="gh-kicker">Product mechanism</div>
-  <h1>Author intent, compile controls, run in GitHub Actions</h1>
-  <div class="gh-flow">
-    <div class="gh-step"><span class="gh-label">Source</span><strong>Markdown + YAML frontmatter</strong><p>Trigger, permissions, tools, instructions.</p></div>
-    <div class="gh-step"><span class="gh-label">Compile</span><strong><code>gh aw compile</code></strong><p>Validate and generate the workflow lock.</p></div>
-    <div class="gh-step"><span class="gh-label">Execute</span><strong>GitHub Actions</strong><p>Agent reads bounded repository context.</p></div>
-    <div class="gh-step"><span class="gh-label">Observe</span><strong>Evidence + output</strong><p>Inspect logs, run result, and safe-output jobs.</p></div>
+<div class="gh-slide gh-overview">
+  <div class="gh-kicker">What are GitHub Agentic Workflows?</div>
+  <h1>GitHub Agentic Workflows</h1>
+  <p class="gh-overview-subtitle">Define a task in Markdown. Run an AI agent through GitHub Actions.</p>
+  <div class="gh-overview-flow">
+    <div class="gh-overview-box">
+      <div class="gh-label">Developer authors</div>
+      <strong>Markdown</strong>
+      <p>Task instructions, trigger, tools and permissions</p>
+    </div>
+    <div class="gh-overview-arrow"><span>gh aw</span><b>→</b><span>compile</span></div>
+    <div class="gh-overview-box">
+      <div class="gh-label">Workflow runs</div>
+      <strong>GitHub Actions</strong>
+      <p>Runs the generated <code>.lock.yml</code> on a matching event</p>
+    </div>
+    <div class="gh-overview-arrow"><span>starts</span><b>→</b><span>agent</span></div>
+    <div class="gh-overview-sandbox">
+      <div class="gh-label">Sandboxed agent runtime</div>
+      <div class="gh-overview-agent"><strong>AI agent</strong><p>Uses permitted tools to inspect context and report findings</p></div>
+      <div class="gh-label">Configured boundaries</div>
+    </div>
   </div>
-  <div class="gh-note">Version both the authored <code>.md</code> and generated <code>.lock.yml</code>; review the compiled workflow as executable policy.</div>
-  <p class="gh-source">github/gh-aw · What are Agentic Workflows?</p>
+  <div class="gh-note"><strong>Example:</strong> CI fails → the agent examines logs and proposes a diagnosis. The CI check still determines pass or fail.</div>
+</div>
+
+---
+
+# One authored file becomes an Actions workflow
+<!-- SLIDE: Source and Compiled Workflow -->
+<div class="gh-slide">
+  <div class="gh-kicker"><span class="i-carbon-document gh-icon" aria-hidden="true"></span>Author and compile · illustrative excerpt</div>
+  <h1>Frontmatter and instructions share one Markdown file</h1>
+  <div class="gh-grid">
+    <div class="gh-card">
+      <div class="gh-label"><span class="i-carbon-edit gh-icon" aria-hidden="true"></span>Developer writes ci-failure.md</div>
+      <pre class="gh-code"><code>&#45;&#45;&#45;
+on:              # when to run
+permissions:     # what the job may read
+tools:           # what the agent may use
+safe-outputs:    # permitted write requests
+&#45;&#45;&#45;
+# Diagnose the completed CI run
+Inspect the failure and report evidence.</code></pre>
+    </div>
+    <div class="gh-card">
+      <div class="gh-label"><span class="i-carbon-terminal gh-icon" aria-hidden="true"></span>Developer runs gh aw compile</div>
+      <h2>ci-failure.md → ci-failure.lock.yml</h2>
+      <p>The CLI validates configuration and generates the Actions workflow. At runtime, the workflow loads the Markdown instructions.</p>
+      <p class="gh-top-gap">Review and commit the source and generated lock together.</p>
+    </div>
+  </div>
+  <div class="gh-note">This is a schematic excerpt, not a runnable file. The next code slides show the frontmatter and body of this same example.</div>
+  <p class="gh-source">Source: github.github.com/gh-aw/introduction/overview/</p>
+</div>
+
+---
+
+# An event starts an agent with bounded tools
+<!-- SLIDE: Agentic Workflow at Runtime -->
+<div class="gh-slide">
+  <div class="gh-kicker"><span class="i-carbon-flow gh-icon" aria-hidden="true"></span>Runtime · illustrative CI diagnosis</div>
+  <h1>GitHub Actions runs the agent when the event matches</h1>
+  <div class="gh-flow">
+    <div class="gh-step"><span class="gh-label"><span class="i-carbon-play gh-icon" aria-hidden="true"></span>Event</span><strong>CI completes</strong><p>A matching failed run starts the compiled workflow.</p></div>
+    <div class="gh-step"><span class="gh-label"><span class="i-carbon-search gh-icon" aria-hidden="true"></span>Agent</span><strong>Inspect evidence</strong><p>The selected AI engine uses allowed tools to read logs and repository context.</p></div>
+    <div class="gh-step"><span class="gh-label"><span class="i-carbon-send gh-icon" aria-hidden="true"></span>Request</span><strong>Propose a report</strong><p>The agent requests a comment only if the workflow allows it and has a target.</p></div>
+    <div class="gh-step"><span class="gh-label"><span class="i-carbon-security gh-icon" aria-hidden="true"></span>Handler</span><strong>Apply the boundary</strong><p>A separate safe-output job processes the allowed write under its scoped permissions.</p></div>
+  </div>
+  <div class="gh-note">Illustrative result: a linked run, evidence, and a hypothesis. If evidence or the PR target is missing, report the gap; the original CI result remains authoritative.</div>
+  <p class="gh-source">Source: github.github.com/gh-aw/introduction/overview/ · reference/safe-outputs/</p>
 </div>
 
 ---
@@ -191,7 +225,7 @@ import GitHubBrandMark from './components/GitHubBrandMark.vue'
 <CodeWithFeaturesSlide
   :partNumber="2"
   pillIcon="2"
-  pillLabel="YAML frontmatter excerpt"
+  pillLabel="ci-failure.md · YAML frontmatter"
   title="Scope the event, reads, and one possible write"
   codePosition="left"
   :code='{ language: "yaml", filename: "ci-failure.md · frontmatter excerpt", content: "on:\n  workflow_run:\n    workflows: [CI]\n    types: [completed]\n    branches: [main]\n    conclusion: [failure]\npermissions:\n  actions: read\n  contents: read\n  pull-requests: read\n  copilot-requests: write\ntools:\n  github:\n    toolsets: [actions, repos, pull_requests]\n  agentic-workflows:\nsafe-outputs:\n  add-comment:\n    target: \"*\"\n    max: 1" }'
@@ -208,7 +242,7 @@ import GitHubBrandMark from './components/GitHubBrandMark.vue'
 # Give the agent a testable assignment
 <!-- SLIDE: CI Diagnosis Instruction Contract -->
 <div class="gh-slide">
-  <div class="gh-kicker">Code · Markdown body</div>
+  <div class="gh-kicker">ci-failure.md · Markdown body</div>
   <h1>Ask for evidence, uncertainty, and an explicit stop</h1>
   <pre class="gh-code"><code>Diagnose only the completed run selected by this event.
 Identify its run ID, head SHA, failed job, and associated PR.
@@ -232,10 +266,10 @@ If evidence or a PR target is missing, report missing data.</code></pre>
   <div class="gh-kicker">Workflow lifecycle</div>
   <h1>The lock file is part of the review</h1>
   <div class="gh-grid">
-    <div class="gh-card"><div class="gh-label">Author</div><h2>Describe a bounded task</h2><p>Keep source in <code>.github/workflows/*.md</code>.</p></div>
-    <div class="gh-card"><div class="gh-label">Compile</div><h2>Validate generated behavior</h2><p>Run <code>gh aw compile --validate</code>.</p></div>
-    <div class="gh-card"><div class="gh-label">Inspect</div><h2>Review event and authority</h2><p>Check triggers, permissions, tools, pins, outputs, and trusted custom steps.</p></div>
-    <div class="gh-card"><div class="gh-label">Activate</div><h2>Merge source + lock together</h2><p>Review run logs, output target, and failure behavior before broadening scope.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-edit gh-icon" aria-hidden="true"></span>Author</div><h2>Describe a bounded task</h2><p>Keep source in <code>.github/workflows/*.md</code>.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-terminal gh-icon" aria-hidden="true"></span>Compile</div><h2>Validate generated behavior</h2><p>Run <code>gh aw compile --validate</code>.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-search gh-icon" aria-hidden="true"></span>Inspect</div><h2>Review event and authority</h2><p>Check triggers, permissions, tools, pins, outputs, and trusted custom steps.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-play gh-icon" aria-hidden="true"></span>Activate</div><h2>Merge source + lock together</h2><p>Review run logs, output target, and failure behavior before broadening scope.</p></div>
   </div>
   <div class="gh-note">A valid compile checks configuration; it does not prove that the agent's conclusion is correct or that a runner host is trustworthy.</div>
 </div>
@@ -248,8 +282,8 @@ If evidence or a PR target is missing, report missing data.</code></pre>
   <div class="gh-kicker">Walkthrough · illustrative output</div>
   <h1>Make a hypothesis useful without calling it a result</h1>
   <div class="gh-grid">
-    <div class="gh-card"><div class="gh-label">Observed</div><ul class="gh-list"><li>Run: CI #4812 · head <code>7ac41d2</code></li><li>Failed: <code>test/parser.spec.ts</code></li><li>Error: expected 3 tokens, received 4</li><li>Inspected parser and fixture; no files changed</li></ul></div>
-    <div class="gh-card"><div class="gh-label">Provisional hypothesis</div><p class="gh-proposal">A new delimiter may be tokenized differently from the fixture's expectation.</p><p><strong>Confidence: medium.</strong> Run the focused parser test on this SHA before changing the fixture.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-search-locate gh-icon" aria-hidden="true"></span>Observed</div><ul class="gh-list"><li>Run: CI #4812 · head <code>7ac41d2</code></li><li>Failed: <code>test/parser.spec.ts</code></li><li>Error: expected 3 tokens, received 4</li><li>Inspected parser and fixture; no files changed</li></ul></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-idea gh-icon" aria-hidden="true"></span>Provisional hypothesis</div><p class="gh-proposal">A new delimiter may be tokenized differently from the fixture's expectation.</p><p><strong>Confidence: medium.</strong> Run the focused parser test on this SHA before changing the fixture.</p></div>
   </div>
   <div class="gh-note">Example data only. The agent report is not a test result; the next deterministic check decides whether the hypothesis holds.</div>
 </div>
@@ -262,9 +296,9 @@ If evidence or a PR target is missing, report missing data.</code></pre>
   <div class="gh-kicker">Read the evidence</div>
   <h1>A green analysis job can report a red test run</h1>
   <div class="gh-grid3 gh-stat-grid">
-    <div class="gh-card"><div class="gh-label">Runner status</div><div class="gh-stat gh-green">Succeeded</div><p>Agent job completed and published its report.</p></div>
-    <div class="gh-card"><div class="gh-label">Domain status</div><div class="gh-stat gh-red">Failed</div><p>Original CI check remains red at the source SHA.</p></div>
-    <div class="gh-card"><div class="gh-label">Decision</div><div class="gh-stat gh-blue">Investigate</div><p>Developer decides whether to change code, tests, or expectations.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-checkmark-outline gh-icon" aria-hidden="true"></span>Runner status</div><div class="gh-stat gh-green">Succeeded</div><p>Agent job completed and published its report.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-error gh-icon" aria-hidden="true"></span>Domain status</div><div class="gh-stat gh-red">Failed</div><p>Original CI check remains red at the source SHA.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-search gh-icon" aria-hidden="true"></span>Decision</div><div class="gh-stat gh-blue">Investigate</div><p>Developer decides whether to change code, tests, or expectations.</p></div>
   </div>
   <div class="gh-note">Link the source run and SHA. Never present “analysis succeeded” as “the change passed CI.”</div>
 </div>
@@ -278,9 +312,9 @@ If evidence or a PR target is missing, report missing data.</code></pre>
   title="Bound Effects"
   subtitle="Make the write boundary, runtime assumptions, and downstream CI behavior visible."
   :cards='[
-    { icon: "1", title: "Stage outputs", blurb: "Agent request is not yet a write" },
-    { icon: "2", title: "Review trust", blurb: "Inspect runner and configuration" },
-    { icon: "3", title: "Trace CI", blurb: "Check identity and source SHA" }
+    { icon: "📦", title: "Stage outputs", blurb: "Agent request is not yet a write" },
+    { icon: "🛡️", title: "Review trust", blurb: "Inspect runner and configuration" },
+    { icon: "🔎", title: "Trace CI", blurb: "Check identity and source SHA" }
   ]'
   :terminal='{ context: "Agent job ≠ safe-output job", detail: "Scoped writes still require policy review." }'
 />
@@ -293,10 +327,10 @@ If evidence or a PR target is missing, report missing data.</code></pre>
   <div class="gh-kicker">Write boundary</div>
   <h1>The agent requests; a scoped handler processes</h1>
   <div class="gh-flow">
-    <div class="gh-step"><span class="gh-label">Agent job</span><strong>Read + reason</strong><p>Produces structured request.</p></div>
-    <div class="gh-step"><span class="gh-label">Artifact</span><strong>Buffer output</strong><p>Request is not yet a GitHub write.</p></div>
-    <div class="gh-step"><span class="gh-label">Policy</span><strong>Validate + inspect</strong><p>Filters, limits, sanitization, detection.</p></div>
-    <div class="gh-step"><span class="gh-label">Safe-output job</span><strong>Scoped write</strong><p>Only configured operation and target.</p></div>
+    <div class="gh-step"><span class="gh-label"><span class="i-carbon-search gh-icon" aria-hidden="true"></span>Agent job</span><strong>Read + reason</strong><p>Produces structured request.</p></div>
+    <div class="gh-step"><span class="gh-label"><span class="i-carbon-package gh-icon" aria-hidden="true"></span>Artifact</span><strong>Buffer output</strong><p>Request is not yet a GitHub write.</p></div>
+    <div class="gh-step"><span class="gh-label"><span class="i-carbon-security gh-icon" aria-hidden="true"></span>Policy</span><strong>Validate + inspect</strong><p>Filters, limits, sanitization, detection.</p></div>
+    <div class="gh-step"><span class="gh-label"><span class="i-carbon-send gh-icon" aria-hidden="true"></span>Safe-output job</span><strong>Scoped write</strong><p>Only configured operation and target.</p></div>
   </div>
   <div class="gh-note">Safe outputs may be configured for different behaviors, including merges. Inspect the selected policy; do not assume every output requires human approval.</div>
 </div>
@@ -309,9 +343,9 @@ If evidence or a PR target is missing, report missing data.</code></pre>
   <div class="gh-kicker">Admin review</div>
   <h1>Controls reduce blast radius; they do not erase trust</h1>
   <div class="gh-grid3 gh-stat-grid">
-    <div class="gh-card"><div class="gh-label">Substrate</div><h2>Where it runs</h2><p>Runner, container or microVM, firewall, proxy, MCP gateway.</p></div>
-    <div class="gh-card"><div class="gh-label">Configuration</div><h2>What it can use</h2><p>Permissions, tools, network destinations, secrets, pins, custom steps.</p></div>
-    <div class="gh-card"><div class="gh-label">Plan</div><h2>How effects cross stages</h2><p>Staged outputs, filters, detection, scoped handler jobs.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-cloud gh-icon" aria-hidden="true"></span>Substrate</div><h2>Where it runs</h2><p>Runner, container or microVM, firewall, proxy, MCP gateway.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-settings gh-icon" aria-hidden="true"></span>Configuration</div><h2>What it can use</h2><p>Permissions, tools, network destinations, secrets, pins, custom steps.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-flow gh-icon" aria-hidden="true"></span>Plan</div><h2>How effects cross stages</h2><p>Staged outputs, filters, detection, scoped handler jobs.</p></div>
   </div>
   <div class="gh-note">Threat detection is defense in depth, not proof of safety. Review its configured warn/strict behavior and the jobs that execute trusted custom code.</div>
 </div>
@@ -322,12 +356,13 @@ If evidence or a PR target is missing, report missing data.</code></pre>
 <!-- SLIDE: CI Triggering Behavior -->
 <div class="gh-slide">
   <div class="gh-kicker">Operational gotcha</div>
-  <h1>Default <code>GITHUB_TOKEN</code> PRs do not start CI</h1>
+  <h1>Default-token PRs may require approval to run CI</h1>
   <div class="gh-grid">
-    <div class="gh-card"><div class="gh-label">Expected</div><h2>Agent opens a PR</h2><p>Team expects ordinary <code>push</code> / <code>pull_request</code> checks to run.</p></div>
-    <div class="gh-card"><div class="gh-label">Observed</div><h2>No downstream run</h2><p>GitHub suppresses event cascades for PRs created with the default Actions token.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-branch gh-icon" aria-hidden="true"></span>Pull request events</div><h2>Runs can await approval</h2><p>For <code>opened</code>, <code>synchronize</code>, or <code>reopened</code>, a user with write access can approve the workflow runs.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-warning gh-icon" aria-hidden="true"></span>Push events</div><h2>New runs generally suppressed</h2><p>A push made with <code>GITHUB_TOKEN</code> generally does not trigger a new workflow run.</p></div>
   </div>
-  <div class="gh-note">If required, configure a narrowly scoped PAT or GitHub App for the extra empty-commit trigger documented by <code>gh-aw</code>. Confirm run actor and SHA. Never paste a token into workflow source.</div>
+  <div class="gh-note">Check for an approval-required run and its SHA. If automatic CI is needed, consider the documented, narrowly scoped GitHub App or PAT trigger.</div>
+  <p class="gh-source">GitHub Actions · Triggering a workflow from a workflow</p>
 </div>
 
 ---
@@ -339,9 +374,9 @@ If evidence or a PR target is missing, report missing data.</code></pre>
   title="Readiness to Release"
   subtitle="Let the agent gather evidence; keep production promotion in a protected job."
   :cards='[
-    { icon: "1", title: "Assemble", blurb: "Changes, checks, artifact, staging" },
-    { icon: "2", title: "Expose gaps", blurb: "Name missing or conflicting evidence" },
-    { icon: "3", title: "Protect", blurb: "Environment policy controls promotion" }
+    { icon: "📋", title: "Assemble", blurb: "Changes, checks, artifact, staging" },
+    { icon: "🔎", title: "Expose gaps", blurb: "Name missing or conflicting evidence" },
+    { icon: "🛡️", title: "Protect", blurb: "Environment policy controls promotion" }
   ]'
   :terminal='{ context: "Evidence → release owner", detail: "The agent cannot approve its own recommendation." }'
 />
@@ -354,8 +389,8 @@ If evidence or a PR target is missing, report missing data.</code></pre>
   <div class="gh-kicker">CD · evidence before authority</div>
   <h1>Let an agent assemble the release story</h1>
   <div class="gh-grid">
-    <div class="gh-card"><div class="gh-label">Inputs to summarize</div><ul class="gh-list"><li>Changes included in the release</li><li>Required check outcomes and source SHA</li><li>Artifact identifier or digest</li><li>Staging result, open risk, and rollback reference</li></ul></div>
-    <div class="gh-card"><div class="gh-label">Output to review</div><ul class="gh-list"><li>Evidence links, not copied secrets</li><li>Missing or conflicting signals</li><li>Clear uncertainty and next action</li><li>No deployment credential or approval claim</li></ul></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-document gh-icon" aria-hidden="true"></span>Inputs to summarize</div><ul class="gh-list"><li>Changes included in the release</li><li>Required check outcomes and source SHA</li><li>Artifact identifier or digest</li><li>Staging result, open risk, and rollback reference</li></ul></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-task-view gh-icon" aria-hidden="true"></span>Output to review</div><ul class="gh-list"><li>Evidence links, not copied secrets</li><li>Missing or conflicting signals</li><li>Clear uncertainty and next action</li><li>No deployment credential or approval claim</li></ul></div>
   </div>
   <div class="gh-note">This readiness-summary pattern is a design recommendation. Keep deployment execution in its own protected, deterministic Actions job.</div>
 </div>
@@ -394,10 +429,10 @@ jobs:
   <div class="gh-kicker">Operate the workflow</div>
   <h1>Every boundary needs evidence and a recovery path</h1>
   <div class="gh-grid">
-    <div class="gh-card"><div class="gh-label">Trigger / evidence missing</div><p>Check source run, repository, branch, conclusion, PR association, and head SHA. Report missing data; don't infer.</p></div>
-    <div class="gh-card"><div class="gh-label">Diagnosis / unsupported claim</div><p>Inspect citations and logs. Tighten the instruction or tool scope; keep CI status authoritative.</p></div>
-    <div class="gh-card"><div class="gh-label">Safe output / denied</div><p>Inspect the safe-output job and policy. Correct the target or permission; retry deliberately.</p></div>
-    <div class="gh-card"><div class="gh-label">Promotion / gate blocked</div><p>Keep production blocked. Resolve the deterministic check or route to the named release owner.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-warning gh-icon" aria-hidden="true"></span>Trigger / evidence missing</div><p>Check source run, repository, branch, conclusion, PR association, and head SHA. Report missing data; don't infer.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-search gh-icon" aria-hidden="true"></span>Diagnosis / unsupported claim</div><p>Inspect citations and logs. Tighten the instruction or tool scope; keep CI status authoritative.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-error gh-icon" aria-hidden="true"></span>Safe output / denied</div><p>Inspect the safe-output job and policy. Correct the target or permission; retry deliberately.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-locked gh-icon" aria-hidden="true"></span>Promotion / gate blocked</div><p>Keep production blocked. Resolve the deterministic check or route to the named release owner.</p></div>
   </div>
 </div>
 
@@ -409,8 +444,8 @@ jobs:
   <div class="gh-kicker">October 28, 2026</div>
   <h1>Agentic Workflows GA; Automations learn from outcomes</h1>
   <div class="gh-grid">
-    <div class="gh-card"><div class="gh-label">GitHub Agentic Workflows</div><h2>Generally available</h2><p>GitHub announced GA for the open-source project that runs Markdown-defined agent workflows through GitHub Actions.</p></div>
-    <div class="gh-card"><div class="gh-label">Copilot Automations</div><h2>Outcome-based proposals</h2><p>GitHub announced automations can use real outcomes to propose improvements for people to review.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-flow gh-icon" aria-hidden="true"></span>GitHub Agentic Workflows</div><h2>Generally available</h2><p>GitHub announced GA for the open-source project that runs Markdown-defined agent workflows through GitHub Actions.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-renew gh-icon" aria-hidden="true"></span>Copilot Automations</div><h2>Outcome-based proposals</h2><p>GitHub announced automations can use real outcomes to propose improvements for people to review.</p></div>
   </div>
   <div class="gh-note">Related product direction, distinct products and control planes. Outcome-based Copilot Automations are not a feature of the <code>gh-aw</code> sample workflow.</div>
   <p class="gh-source">Sources: GitHub Changelog · GitHub Universe 2026 announcement</p>
@@ -424,9 +459,9 @@ jobs:
   <div class="gh-kicker">Design choice</div>
   <h1>Choose by the kind of authority the job needs</h1>
   <div class="gh-grid3">
-    <div class="gh-card"><div class="gh-label">`gh-aw`</div><h2>Repo-owned workflow</h2><p>Versioned Markdown, compiled Actions, explicit inputs and safe outputs.</p></div>
-    <div class="gh-card"><div class="gh-label">Copilot Automations</div><h2>Shared team automation</h2><p>Team-managed Copilot workflows with outcome-based improvement proposals.</p></div>
-    <div class="gh-card"><div class="gh-label">GitHub Actions</div><h2>Deterministic gate</h2><p>Build, test, attest, approve, deploy, and report exact policy outcomes.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-code gh-icon" aria-hidden="true"></span>`gh-aw`</div><h2>Repo-owned workflow</h2><p>Versioned Markdown, compiled Actions, explicit inputs and safe outputs.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-user-multiple gh-icon" aria-hidden="true"></span>Copilot Automations</div><h2>Shared team automation</h2><p>Team-managed Copilot workflows with outcome-based improvement proposals.</p></div>
+    <div class="gh-card"><div class="gh-label"><span class="i-carbon-checkmark-outline gh-icon" aria-hidden="true"></span>GitHub Actions</div><h2>Deterministic gate</h2><p>Build, test, attest, approve, deploy, and report exact policy outcomes.</p></div>
   </div>
   <div class="gh-note">These mechanisms can coexist. Make handoffs, identities, run links, and human decisions visible.</div>
 </div>
@@ -439,10 +474,10 @@ jobs:
   <div class="gh-kicker">Start small · measure what happens</div>
   <h1>Begin read-only; earn a bounded write from evidence</h1>
   <div class="gh-flow">
-    <div class="gh-step"><span class="gh-label">1 · Select</span><strong>One failure class</strong><p>Pick a low-risk repo and a repeatable diagnosis need.</p></div>
-    <div class="gh-step"><span class="gh-label">2 · Baseline</span><strong>Record current flow</strong><p>Time to first useful action, maintainer effort, and false leads.</p></div>
-    <div class="gh-step"><span class="gh-label">3 · Pilot</span><strong>Read-only report</strong><p>Review sample runs, claims, permissions, and missing-data behavior.</p></div>
-    <div class="gh-step"><span class="gh-label">4 · Decide</span><strong>Change one boundary</strong><p>Only add a scoped output if the observed evidence warrants it.</p></div>
+    <div class="gh-step"><span class="gh-label"><span class="i-carbon-target gh-icon" aria-hidden="true"></span>1 · Select</span><strong>One failure class</strong><p>Pick a low-risk repo and a repeatable diagnosis need.</p></div>
+    <div class="gh-step"><span class="gh-label"><span class="i-carbon-chart-line gh-icon" aria-hidden="true"></span>2 · Baseline</span><strong>Record current flow</strong><p>Time to first useful action, maintainer effort, and false leads.</p></div>
+    <div class="gh-step"><span class="gh-label"><span class="i-carbon-document gh-icon" aria-hidden="true"></span>3 · Pilot</span><strong>Read-only report</strong><p>Review sample runs, claims, permissions, and missing-data behavior.</p></div>
+    <div class="gh-step"><span class="gh-label"><span class="i-carbon-checkmark-outline gh-icon" aria-hidden="true"></span>4 · Decide</span><strong>Change one boundary</strong><p>Only add a scoped output if the observed evidence warrants it.</p></div>
   </div>
   <p class="gh-source">Treat all targets as proposals until the team measures them in its own repository.</p>
 </div>
@@ -499,6 +534,7 @@ jobs:
 # References
 <!-- SLIDE: References -->
 <ReferencesSlide
+  class="gh-reference-slide"
   :groups='[
     { title: "📖 Agentic Workflows", color: "purple", items: [
       { href: "https://github.com/github/gh-aw", label: "github/gh-aw", description: "Source repository and project" },
@@ -534,4 +570,6 @@ jobs:
     { value: "Verify", detail: "keep deterministic checks" },
     { value: "Authorize", detail: "protect production promotion" }
   ]'
-/>
+>
+  <template #logo><GitHubBrandMark class="gh-brand-mark" /></template>
+</ThankYouSlide>
