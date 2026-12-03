@@ -249,6 +249,15 @@ For a first pilot, disable the comment output and inspect read-only reports befo
 
 **Clarify:** “Control plane” here means where the team configures, reviews, and operates the work. These are selection considerations, not mutually exclusive products: `gh-aw` itself runs through Actions, and a conventional Actions job can remain the deployment gate.
 
+**Proposed combined patterns:** These are configured handoffs between separate products, not built-in integrations:
+
+- **Recurring CI failures — the clearest example:** `gh-aw` investigates a failure and publishes a diagnosis issue; a scheduled Copilot Automation reviews those issues for recurring patterns and proposes follow-up for a person to review. The current deck example comments on a PR, so creating an issue would require changing its safe output.
+- **Release preparation:** `gh-aw` assembles readiness evidence; a Copilot Automation reviews the report and prepares follow-up, using only evidence available through its configured tools. Deterministic Actions and the protected deployment job retain authority over checks and promotion.
+- **Dependency maintenance:** `gh-aw` investigates a failing dependency update; a Copilot Automation reviews accessible issues or PRs and proposes priorities for human review.
+- **Repository hygiene:** `gh-aw` publishes findings; a scheduled Copilot Automation reviews them and suggests follow-up.
+
+**Handoff caveats:** A scheduled review is the clearest starting point. Repository-event triggers can also work, but depend on the event actor and trigger filters; test the actual identity and configuration. Copilot Automations require an eligible private or internal repository, so this public repository is not eligible as currently configured. These examples describe possible designs, not validated integrations or measured results.
+
 ### Slide 26 — Pilot with one bounded workflow
 
 **Objective:** Convert the talk into a small pilot with measurable, non-invented outcomes.
