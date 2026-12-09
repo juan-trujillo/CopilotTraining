@@ -1,0 +1,106 @@
+version: 1
+
+refresh:
+  talk: "tech-talks/copilot-primitives"
+  cutoff: "2026-09-16"
+  feed:
+    url: "https://developer.microsoft.com/api/changelog/rss"
+    checked: "2026-12-09"
+    lastBuildDate: null
+  status: proposed
+  approved: null
+  updateLevel: content
+  rationale: >
+    Add a practical skill-discovery and distribution decision to the existing
+    Skills section. The verified updates change where teams can find or receive
+    skills, but do not change the talk's four-primitive model or its prompt-to-
+    skill graduation narrative.
+  userEmphasis:
+    - "Technical developer managers"
+    - "Practical, example-led guidance"
+
+  accepted:
+    - title: "Discover marketplace customizations in VS Code"
+      published: "2026-10-28"
+      source: "https://blog.github.com/changelog/2026-10-28-github-copilot-in-vs-code-universe-releases/"
+      verified: "2026-12-09"
+      releaseStatus: "preview"
+      importance: "supporting"
+      targetSection: "Skills: Graduate the Proven Prompt"
+      action: "expand"
+      summary: >
+        VS Code's Customizations Browse page brings together skills, MCP
+        servers, plugins, and other customizations. The customization
+        marketplace is in preview; Business and Enterprise administrators must
+        allow Editor preview features. A practical adoption example can show a
+        manager searching for a test-runner skill, inspecting its publisher,
+        source, setup requirements, and installation scope, then validating it
+        against a known test task before deciding whether to adopt or author a
+        repository-owned version. The current documentation describes source,
+        scope, and setup review:
+        https://code.visualstudio.com/docs/agent-customization/overview
+      limitations:
+        - "Marketplace discovery is in preview and may be unavailable under organization policy."
+        - "Finding or installing a customization does not establish that it is approved for the repository."
+      recipeImpact: "confirm"
+      slideImpact: "patch"
+
+    - title: "VS Code supports representing SEP-2640 Skills over MCP"
+      published: "2026-12-04"
+      source: "https://code.visualstudio.com/updates/v1_148"
+      verified: "2026-12-09"
+      releaseStatus: "unknown"
+      importance: "supporting"
+      targetSection: "Skills: Graduate the Proven Prompt"
+      action: "expand"
+      summary: >
+        VS Code 1.148 release notes list support for representing SEP-2640
+        Skills over MCP. Add a brief contrast between a repository-owned
+        SKILL.md folder and a skill surfaced through an MCP server, making the
+        provider and setup boundary visible. Keep the existing local
+        test-runner folder as the runnable example, and validate any
+        MCP-supplied skill with the same known task and observable test result.
+      limitations:
+        - "The release note confirms support but does not state an availability tier; verify before labeling it preview or generally available."
+        - "Do not imply that MCP-supplied skills have the same ownership, setup, or lifecycle as repository-owned skill files."
+      recipeImpact: "confirm"
+      slideImpact: "patch"
+
+  ignored:
+    - title: "Agentic CLI customizations now in the usage metrics API"
+      source: "https://github.blog/changelog/2026-09-17-agentic-cli-customizations-now-in-the-usage-metrics-api"
+      reason: >
+        This is adoption telemetry for CLI customizations, not a change to how
+        the talk's repository configuration primitives are authored, selected,
+        or validated. Keep the talk focused on operational behavior and
+        observable task evidence rather than adding usage reporting.
+      relatedTalks:
+        - "tech-talks/copilot-cli"
+        - "tech-talks/enterprise-patterns"
+
+  removals: []
+  anomalies:
+    - >
+      The content router and direct feed fetch both failed because DNS lookup
+      for developer.microsoft.com returned ENOTFOUND. The cached routing report
+      has lastBuildDate 2026-09-25T12:00:10Z, so it cannot establish complete
+      feed coverage through 2026-12-09. The October and December findings above
+      were verified independently against first-party GitHub and VS Code
+      sources; the feed should be rerun when network access is available.
+    - >
+      The VS Code 1.148 release note does not state the availability tier for
+      Skills over MCP. Keep that status unlabelled until a first-party source
+      confirms it.
+
+  recipeReview:
+    required: false
+    question: >
+      Retain the current four-primitives recipe; this discovery update fits the
+      existing Skills section and does not warrant a recipe review.
+
+  validation:
+    firstPartySourcesVerified: true
+    readmePatched: false
+    recipeApproved: false
+    slidesRegenerated: false
+    deckBuildPassed: false
