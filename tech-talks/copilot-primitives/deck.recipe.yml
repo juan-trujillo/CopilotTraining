@@ -1,32 +1,31 @@
-# Reviewed 2026-09-16: preserve the four-primitives spine and add a compact
-# place-load-prove preamble. Independent review moved the live climax to skill graduation.
+# REVIEW PENDING: independent cross-model critique unavailable; reviewer model
+# family could not be established. Content refresh remains proposed.
 version: 1
 deck:
   title: "Copilot Configuration Primitives: Making AI Understand Your Codebase"
-  subtitle: "Instructions, Custom Prompts, Skills, and Agents"
-  tagline: "Encode the convention once. Graduate the workflow when it is proven."
+  subtitle: "Choose, verify, and maintain shared Copilot behavior"
+  tagline: "Give team conventions an owner and an observable proof."
 
   agenda:
-    - title: "Encode the smallest fitting primitive"
-      takeaway: "See one shared convention become repository, path-scoped, and directory guidance."
-      whyItMatters: "Teams choose the correct file and stop repeating stable context in each request."
-    - title: "Graduate solved work into capability"
-      takeaway: "Turn a working chat into a shared command, then add scripts and templates as a skill."
-      whyItMatters: "The team reuses proven work with observable execution evidence."
-    - title: "Prove configuration reached the result"
-      takeaway: "Trace eligibility through acceptance, then repair the first broken boundary."
-      whyItMatters: "Delivery, execution, validation, and approval remain independently observable."
+    - title: "Choose the smallest fitting customization"
+      takeaway: "Map a team convention or recurring task to instructions, a prompt, a skill, or an agent."
+      whyItMatters: "Teams can select the right scope and name the owner of shared behavior."
+    - title: "Inspect one repeatable workflow"
+      takeaway: "Follow a test task from explicit prompt to skill activation and a deterministic check."
+      whyItMatters: "Managers can distinguish configuration delivery, task results, and human acceptance."
+    - title: "Run a bounded team pilot"
+      takeaway: "Define review authority, a failure signal, and a rollback path for one repository."
+      whyItMatters: "Shared customizations can be maintained as the codebase and tools change."
 
   arcToc: "Instructions → Custom Prompts → Skills → Agents"
   arcNarrative: >
-    A three-slide preamble classifies owner, lifetime, selector, and evidence;
-    separates eligibility, loading, execution, validation, and acceptance; and
-    repairs one concrete selector failure. Instructions then establish the
-    reviewed baseline and prove delivery through a live /init demonstration.
-    Custom Prompts capture a solved workflow as a shared command. Skills form
-    the engagement peak by graduating that workflow into a runnable pack during
-    a live demonstration. Agents close the progression by composing the stack
-    behind explicit tools and a human-controlled handoff.
+    Open with a technical manager deciding how a team should encode and review
+    a repeated convention. Instructions establish scope and demonstrate delivery.
+    A shared test task makes explicit prompt invocation and on-demand skill
+    activation visible, with a runnable check as the centerpiece. An agent
+    example introduces tool boundaries and human approval. Close with a
+    repository pilot, an owner, a drift signal, and a recovery path. Reserve
+    four minutes for demonstration recovery and transition.
   sectionOrder:
     - "Instructions"
     - "Custom Prompts"
@@ -34,38 +33,45 @@ deck:
     - "Agents"
   sectionModes:
     "Instructions":
-      emphasis: high
-      note: >
-        Use one anatomy beat for repository-wide and path-scoped instructions.
-        Give AGENTS.md one selector slide inside this section. Show shared
-        configuration as reviewed institutional knowledge with a named owner.
-        Run /init live and use the References panel as delivery evidence.
-    "Custom Prompts":
       emphasis: medium
       note: >
-        Show a complete .prompt.md anatomy with inputs, selection, file context,
-        tools, and links to instructions. Use a static /create-prompt transcript
-        to preserve time for the runnable graduation in the next section.
+        Allow six minutes for repository, path, and AGENTS.md selectors using
+        one team convention. Name the demonstrated client and show a
+        References or diagnostics entry as delivery evidence. Explain that
+        client support and settings affect eligibility.
+    "Custom Prompts":
+      emphasis: medium-low
+      note: >
+        Allow four minutes for an explicit prompt on a known test task. Show
+        the input, expected output, and validation command. Use a short
+        prepared example and identify the team owner.
     "Skills":
       emphasis: high
       note: >
-        Make prompt-to-skill graduation the climax. Show progressive loading,
-        SKILL.md, a referenced script, and a referenced template. Run the
-        /create-prompt to /create-skill graduation live and validate one output.
+        Allow six minutes for the same task as an on-demand skill. Show the
+        description, activation evidence, and one real runner with its
+        observable result. Verify or provide the referenced runner before
+        presenting; retain a prepared transcript for a failed live activation.
+        Mention marketplace and MCP sources only as optional distribution and
+        trust boundaries, with their availability qualified.
     "Agents":
       emphasis: medium
       note: >
-        Show one read-only planner anatomy with explicit tools and one handoff.
-        Use a static /create-agent transcript. Keep human approval outside the
-        agent tool list and close with the primitive selection decision model.
+        Allow seven minutes for a planner with a verified read-only tool
+        allowlist and a human-controlled implementation decision. Show the
+        enforced boundary on the named client, or explicitly state its
+        limitations. Keep one handoff example.
 
   preamble: []
   appendix: []
 
   highlightMoments:
-    - "One repository convention becomes broad, path-scoped, or directory guidance through an explicit selector decision."
-    - "A solved chat becomes a team command, then graduates into a runnable skill with a referenced script and template."
-    - "Skills load metadata first, instructions on a match, and resources during execution."
-    - "The evidence chain separates eligible, loaded, executed, validated, and accepted into observable claims."
-    - "A read-only planner and one implementation handoff make tool constraints visible as architecture."
+    - "One team convention maps to a repository, file-pattern, or directory selector with a named owner."
+    - "The same test task shows explicit prompt invocation and on-demand skill activation."
+    - "Delivery, tool execution, deterministic validation, and human acceptance remain separate evidence claims."
+    - "A verified tool allowlist and a human decision bound a planning agent's authority."
+    - "A repository pilot names an owner, review path, drift signal, and rollback action."
 
+# OPEN DECISION: Approve the proposed content refresh and choose a verified
+# test-runner fixture before regenerating slides; the current skill example
+# references supporting files that are absent from the examples directory.

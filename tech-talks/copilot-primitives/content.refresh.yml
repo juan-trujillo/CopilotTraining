@@ -9,17 +9,56 @@ refresh:
     lastBuildDate: null
   status: proposed
   approved: null
-  updateLevel: content
+  updateLevel: structural
   rationale: >
-    Add a practical skill-discovery and distribution decision to the existing
-    Skills section. The verified updates change where teams can find or receive
-    skills, but do not change the talk's four-primitive model or its prompt-to-
-    skill graduation narrative.
+    Reframe the existing four primitives around a technical manager's ownership,
+    selection, verification, and approval decisions. A 35-minute budget requires
+    a revised narrative and a verified practical example. The marketplace and
+    MCP findings remain optional distribution boundaries within that narrative.
   userEmphasis:
     - "Technical developer managers"
     - "Practical, example-led guidance"
+    - "35 minutes maximum"
 
   accepted:
+    - title: "Qualify instruction support across Copilot experiences"
+      published: null
+      source: "https://docs.github.com/en/copilot/reference/custom-instructions-support"
+      verified: "2026-12-14"
+      releaseStatus: "unknown"
+      importance: "headline"
+      targetSection: "Instructions: The Foundation"
+      action: "replace"
+      summary: >
+        Replace unconditional claims that repository instructions reach every
+        interaction with surface-specific eligibility and support. Show a
+        named client's delivery evidence separately from task validation and
+        human acceptance.
+      limitations:
+        - "Support and settings differ by Copilot experience."
+        - "Delivery evidence does not establish that an instruction was followed."
+      recipeImpact: "restructure"
+      slideImpact: "regenerate"
+
+    - title: "Show a complete, verified skill workflow"
+      published: null
+      source: "https://code.visualstudio.com/docs/agent-customization/agent-skills"
+      verified: "2026-12-14"
+      releaseStatus: "unknown"
+      importance: "headline"
+      targetSection: "Skills: Graduate the Proven Prompt"
+      action: "replace"
+      summary: >
+        Use a single test task to distinguish explicit prompt invocation from
+        on-demand skill activation. Supply or select a real runner, show its
+        result, and identify the human acceptance decision. The current example
+        references supporting files absent from the examples directory.
+      limitations:
+        - "The runner and fixture must be verified before they are presented as working artifacts."
+        - "Activation and a passing test demonstrate distinct claims."
+      recipeImpact: "restructure"
+      slideImpact: "replace-demo"
+
     - title: "Discover marketplace customizations in VS Code"
       published: "2026-10-28"
       source: "https://blog.github.com/changelog/2026-10-28-github-copilot-in-vs-code-universe-releases/"
@@ -78,7 +117,10 @@ refresh:
         - "tech-talks/copilot-cli"
         - "tech-talks/enterprise-patterns"
 
-  removals: []
+  removals:
+    - "Remove unsupported blanket claims that instructions apply to every interaction."
+    - "Move detailed model-provider configuration and repetitive primitive anatomy out of the 35-minute main path."
+    - "Replace or repair incomplete test-runner resources before presenting them as runnable."
   anomalies:
     - >
       The content router and direct feed fetch both failed because DNS lookup
@@ -91,12 +133,17 @@ refresh:
       The VS Code 1.148 release note does not state the availability tier for
       Skills over MCP. Keep that status unlabelled until a first-party source
       confirms it.
+    - >
+      An independent structural critique was obtained, but its model family
+      could not be established. The recipe is marked REVIEW PENDING until the
+      required cross-model review gate is met.
 
   recipeReview:
-    required: false
+    required: true
     question: >
-      Retain the current four-primitives recipe; this discovery update fits the
-      existing Skills section and does not warrant a recipe review.
+      Does the 35-minute manager-focused arc preserve a clear choice among the
+      four primitives while demonstrating ownership, verification, and human
+      authority with a runnable example?
 
   validation:
     firstPartySourcesVerified: true
