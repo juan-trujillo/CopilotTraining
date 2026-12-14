@@ -1,8 +1,12 @@
-# REVIEW PENDING: independent cross-model critique unavailable; reviewer model
-# family could not be established. Content refresh remains proposed.
+# Refreshed 2026-12-14: revise the approved manager-focused narrative around
+# the runnable checkout pilot; preserve the four primitive choices.
+# REVIEW PENDING: independent cross-model critique unavailable.
+# Reconciliation: adopt explicit ownership, separate evidence claims, a prepared
+# runner, and client-specific tools. Keep discovery previews as brief boundaries.
+# A full cross-client matrix and a blocked-write demo require separate live proof.
 version: 1
 deck:
-  title: "Copilot Configuration Primitives: Making AI Understand Your Codebase"
+  title: "Copilot Configuration Primitives: One Test Task, Four Choices"
   subtitle: "Choose, verify, and maintain shared Copilot behavior"
   tagline: "Give team conventions an owner and an observable proof."
 
@@ -20,12 +24,15 @@ deck:
   arcToc: "Instructions → Custom Prompts → Skills → Agents"
   arcNarrative: >
     Open with a technical manager deciding how a team should encode and review
-    a repeated convention. Instructions establish scope and demonstrate delivery.
+    a repeated convention. Instructions explain scope and how to inspect delivery.
     A shared test task makes explicit prompt invocation and on-demand skill
-    activation visible, with a runnable check as the centerpiece. An agent
+    activation distinct, with a runnable check as the centerpiece. An agent
     example introduces tool boundaries and human approval. Close with a
     repository pilot, an owner, a drift signal, and a recovery path. Reserve
-    four minutes for demonstration recovery and transition.
+    four minutes for demonstration recovery and transition. Budget 3 minutes
+    for the opening, 6 for instructions, 4 for prompts, 6 for skills, 7 for
+    agents, 5 for closing and transfer, and 4 for recovery: 35 minutes maximum.
+    Target 23 slides including structural slides; reserve references for lookup.
   sectionOrder:
     - "Instructions"
     - "Custom Prompts"
@@ -36,42 +43,50 @@ deck:
       emphasis: medium
       note: >
         Allow six minutes for repository, path, and AGENTS.md selectors using
-        one team convention. Name the demonstrated client and show a
-        References or diagnostics entry as delivery evidence. Explain that
-        client support and settings affect eligibility.
+        one checkout-test convention from examples/team-pilot. Name VS Code
+        as the target and explain where to inspect References or diagnostics.
+        Label any unobserved activation as an inspection step. Explain that
+        client support and settings affect eligibility. Include a compact
+        selection map so each primitive has a clear concept and selector.
     "Custom Prompts":
       emphasis: medium-low
       note: >
         Allow four minutes for an explicit prompt on a known test task. Show
         the input, expected output, and validation command. Use a short
-        prepared example and identify the team owner.
+        prepared assess-cart-tests prompt and identify the checkout team owner.
+        It invokes the same runner later referenced by the skill. Explain that
+        each primitive can stand independently.
     "Skills":
       emphasis: high
       note: >
         Allow six minutes for the same task as an on-demand skill. Show the
-        description, activation evidence, and one real runner with its
-        observable result. Verify or provide the referenced runner before
-        presenting; retain a prepared transcript for a failed live activation.
+        description, the activation inspection step, and one real Node runner
+        with its observed result. Use test-cart/scripts/run-checks.mjs in the
+        pilot: baseline 3 passing checks exits 0; --known-failure adds the
+        deliberate 800 !== 700 assertion and exits 1. Recover by rerunning
+        the baseline. Scripts are optional skill resources. Label modeled
+        activation and AI responses as illustrative.
         Mention marketplace and MCP sources only as optional distribution and
         trust boundaries, with their availability qualified.
     "Agents":
       emphasis: medium
       note: >
-        Allow seven minutes for a planner with a verified read-only tool
-        allowlist and a human-controlled implementation decision. Show the
-        enforced boundary on the named client, or explicitly state its
-        limitations. Keep one handoff example.
+        Allow seven minutes for Cart Test Planner with the documented read
+        and search tool selection and a human-controlled implementation decision.
+        Show the allowlist and intended outcome; state that a blocked write
+        has not been observed. Keep the planner free of terminal and write
+        tools. Close the section with owner, validation, approval, and rollback.
+        A custom agent configures a role; authorization remains client-controlled.
 
   preamble: []
   appendix: []
 
   highlightMoments:
     - "One team convention maps to a repository, file-pattern, or directory selector with a named owner."
-    - "The same test task shows explicit prompt invocation and on-demand skill activation."
+    - "The same checkout-test task explains explicit prompt invocation and on-demand skill selection."
     - "Delivery, tool execution, deterministic validation, and human acceptance remain separate evidence claims."
-    - "A verified tool allowlist and a human decision bound a planning agent's authority."
+    - "A documented read/search tool selection defines the planning role on a supporting client."
     - "A repository pilot names an owner, review path, drift signal, and rollback action."
 
-# OPEN DECISION: Approve the proposed content refresh and choose a verified
-# test-runner fixture before regenerating slides; the current skill example
-# references supporting files that are absent from the examples directory.
+# Local review uses the verified team-pilot fixture; live AI activation and
+# permission behavior remain checks for the presenter's installed client.

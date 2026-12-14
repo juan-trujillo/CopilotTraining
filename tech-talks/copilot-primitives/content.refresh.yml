@@ -7,8 +7,8 @@ refresh:
     url: "https://developer.microsoft.com/api/changelog/rss"
     checked: "2026-12-09"
     lastBuildDate: null
-  status: proposed
-  approved: null
+  status: approved
+  approved: "2026-12-14"
   updateLevel: structural
   rationale: >
     Reframe the existing four primitives around a technical manager's ownership,
@@ -27,7 +27,7 @@ refresh:
       verified: "2026-12-14"
       releaseStatus: "unknown"
       importance: "headline"
-      targetSection: "Instructions: The Foundation"
+      targetSection: "1. Instructions: scope the shared convention"
       action: "replace"
       summary: >
         Replace unconditional claims that repository instructions reach every
@@ -46,13 +46,14 @@ refresh:
       verified: "2026-12-14"
       releaseStatus: "unknown"
       importance: "headline"
-      targetSection: "Skills: Graduate the Proven Prompt"
+      targetSection: "3. Skills: package the workflow and prove the check"
       action: "replace"
       summary: >
         Use a single test task to distinguish explicit prompt invocation from
         on-demand skill activation. Supply or select a real runner, show its
-        result, and identify the human acceptance decision. The current example
-        references supporting files absent from the examples directory.
+        result, and identify the human acceptance decision. The new team-pilot
+        example provides a dependency-free runner, three baseline tests, and an
+        intentional failure fixture; legacy examples remain historical references.
       limitations:
         - "The runner and fixture must be verified before they are presented as working artifacts."
         - "Activation and a passing test demonstrate distinct claims."
@@ -65,18 +66,15 @@ refresh:
       verified: "2026-12-09"
       releaseStatus: "preview"
       importance: "supporting"
-      targetSection: "Skills: Graduate the Proven Prompt"
+      targetSection: "3. Skills: package the workflow and prove the check"
       action: "expand"
       summary: >
         VS Code's Customizations Browse page brings together skills, MCP
         servers, plugins, and other customizations. The customization
-        marketplace is in preview; Business and Enterprise administrators must
-        allow Editor preview features. A practical adoption example can show a
-        manager searching for a test-runner skill, inspecting its publisher,
-        source, setup requirements, and installation scope, then validating it
-        against a known test task before deciding whether to adopt or author a
-        repository-owned version. The current documentation describes source,
-        scope, and setup review:
+        marketplace is a preview discovery option. In the 35-minute main path,
+        retain a brief source, permissions, setup, and installation-scope review
+        boundary; the current environment's availability and policy are a local
+        preflight check. The current documentation describes source, scope, and setup:
         https://code.visualstudio.com/docs/agent-customization/overview
       limitations:
         - "Marketplace discovery is in preview and may be unavailable under organization policy."
@@ -90,7 +88,7 @@ refresh:
       verified: "2026-12-09"
       releaseStatus: "unknown"
       importance: "supporting"
-      targetSection: "Skills: Graduate the Proven Prompt"
+      targetSection: "3. Skills: package the workflow and prove the check"
       action: "expand"
       summary: >
         VS Code 1.148 release notes list support for representing SEP-2640
@@ -136,7 +134,14 @@ refresh:
     - >
       An independent structural critique was obtained, but its model family
       could not be established. The recipe is marked REVIEW PENDING until the
-      required cross-model review gate is met.
+      required cross-model review gate is met. The user explicitly approved
+      applying this narrative to the deck for local review on 2026-12-14.
+    - >
+      On 2026-12-14 direct VS Code documentation fetches still failed DNS
+      resolution. Current first-party indexed excerpts and the directly read
+      GitHub support matrix informed the rewrite. Live customization activation,
+      marketplace availability, and blocked write behavior remain unverified;
+      the deck must not present them as observed results.
 
   recipeReview:
     required: true
@@ -147,7 +152,7 @@ refresh:
 
   validation:
     firstPartySourcesVerified: true
-    readmePatched: false
+    readmePatched: true
     recipeApproved: false
-    slidesRegenerated: false
-    deckBuildPassed: false
+    slidesRegenerated: true
+    deckBuildPassed: true
