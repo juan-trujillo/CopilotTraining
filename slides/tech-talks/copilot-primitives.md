@@ -1,9 +1,18 @@
 ---
 theme: default
+addons:
+  - "@/addons/github-copilot"
+  - "@/addons/agentic-workflows-ci-cd"
 colorSchema: dark
-class: text-center
+class: gh-copilot-brand gh-ci-cd gh-primitives-deck text-center
+defaults:
+  class: gh-copilot-brand gh-ci-cd gh-primitives-deck
 highlighter: shiki
 lineNumbers: false
+fonts:
+  sans: Mona Sans
+  mono: Mona Sans Mono
+  local: Mona Sans,Mona Sans Mono
 info: |
   ## Copilot Configuration Primitives
   CopilotTraining Tech Talk
@@ -14,7 +23,7 @@ title: Copilot Configuration Primitives
 mdc: true
 section: Choose and Configure
 status: active
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 <script setup>
@@ -31,16 +40,21 @@ import CodeWithFeaturesSlide from './components/CodeWithFeaturesSlide.vue'
 import TwoColPairedConceptsSlide from './components/TwoColPairedConceptsSlide.vue'
 import ThreeColumnCardSlide from './components/ThreeColumnCardSlide.vue'
 import FrameworkMappingRowsSlide from './components/FrameworkMappingRowsSlide.vue'
+import GitHubBrandMark from './components/GitHubBrandMark.vue'
 </script>
 
 <!-- SLIDE: Title -->
 # Title
-<TitleSlide
-  title="Copilot Configuration Primitives"
-  subtitle="One Test Task, Four Choices"
-  tagline="Give team conventions an owner and observable proof."
-  meta="Technical managers · Team leads · Developers"
-/>
+<div class="gh-primitives-cover">
+  <TitleSlide
+    title="Copilot Configuration Primitives"
+    subtitle="One Test Task, Four Choices"
+    tagline="Give team conventions an owner and observable proof."
+    meta="Technical managers · Team leads · Developers"
+  >
+    <template #logo><GitHubBrandMark class="gh-brand-mark gh-primitives-cover-mark" /></template>
+  </TitleSlide>
+</div>
 
 <!--
 1 min. Total: 31 minutes of content and demo, plus 4 minutes for transitions or recovery.
@@ -167,6 +181,7 @@ import FrameworkMappingRowsSlide from './components/FrameworkMappingRowsSlide.vu
 <!-- SLIDE: Explicit Checkout Prompt -->
 # Explicit Checkout Prompt
 <CodeWithFeaturesSlide
+  class="gh-compact-code"
   :partNumber="2"
   pillIcon="💬"
   pillLabel="Prompt · Checkout"
@@ -221,6 +236,7 @@ import FrameworkMappingRowsSlide from './components/FrameworkMappingRowsSlide.vu
 <!-- SLIDE: Skill Discovery and Invocation -->
 # Skill Discovery and Invocation
 <CodeWithFeaturesSlide
+  class="gh-compact-code"
   :partNumber="3"
   pillIcon="⚡"
   pillLabel="Skill · Checkout"
@@ -259,6 +275,7 @@ import FrameworkMappingRowsSlide from './components/FrameworkMappingRowsSlide.vu
 <!-- SLIDE: Runnable Checkout Checks -->
 # Runnable Checkout Checks
 <CodeWithFeaturesSlide
+  class="gh-compact-code"
   :partNumber="3"
   pillIcon="🧪"
   pillLabel="Skill · Local Demo"
@@ -414,7 +431,9 @@ import FrameworkMappingRowsSlide from './components/FrameworkMappingRowsSlide.vu
   subtitle="Choose, verify, and maintain shared Copilot guidance"
   :cards='[{value: "Select", detail: "Choose an independent fitting primitive."}, {value: "Prove", detail: "Inspect delivery and run a real check."}, {value: "Own", detail: "Name a reviewer and recovery path."}]'
   prompt="Which team task would you pilot, and who would approve the result?"
-/>
+>
+  <template #logo><GitHubBrandMark class="gh-brand-mark" /></template>
+</ThankYouSlide>
 
 <!--
 0.5 min. Reserve four additional minutes across the talk for demo recovery or transition; maximum 35 minutes.
