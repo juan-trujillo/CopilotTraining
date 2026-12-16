@@ -4,7 +4,7 @@ subtitle: "One Test Task, Four Choices"
 slug: copilot-primitives
 category: tech-talks
 duration: 35
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Copilot Configuration Primitives
